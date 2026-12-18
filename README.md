@@ -124,3 +124,7 @@ dotnet build .\PotionCraft_KeyAssist.csproj -c Release -p:PotionCraftDir="C:\Pro
 
 - [BepInEx](https://github.com/BepInEx/BepInEx) 与 [Harmony](https://github.com/pardeike/Harmony)
 - [xiaoye97](https://github.com/xiaoye97) 的 PotionCraft 系列 Mod 参考
+
+## 开源协议
+
+本项目采用 [MIT License](LICENSE) 开源。
