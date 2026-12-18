@@ -32,7 +32,7 @@ namespace PotionCraftKeyAssist
     {
         public const string Guid = "local.potioncraft.keyassist";
         public const string PluginName = "Potion Craft Key Assist";
-        public const string Version = "1.0.1";
+        public const string Version = "1.0.2";
 
         public static Plugin Instance { get; private set; }
 
@@ -179,16 +179,16 @@ namespace PotionCraftKeyAssist
             _saltPhilosophersKey = Config.Bind("Hotkeys", "SaltPhilosophersKey", Key.Digit5, "按住：抓住贤者之盐，移动鼠标控制添加速率");
             _menuKey = Config.Bind("Hotkeys", "MenuKey", Key.Home, "打开/关闭本 mod 的按键设置界面");
 
-            AddAction("menu", "设置界面开关", _menuKey, Key.Home);
-            AddAction("stir", "自动搅拌", _stirKey, Key.F6);
-            AddAction("grind", "自动研磨", _grindKey, Key.F10);
-            AddAction("bellows", "自动鼓风加热", _bellowsKey, Key.F11);
-            AddAction("ladle", "自动加基底", _ladleKey, Key.F3);
-            AddAction("saltVoid", "虚空之盐", _saltVoidKey, Key.Z);
-            AddAction("saltMoon", "月光之盐", _saltMoonKey, Key.X);
-            AddAction("saltSun", "太阳之盐", _saltSunKey, Key.V);
-            AddAction("saltLife", "生命之盐", _saltLifeKey, Key.J);
-            AddAction("saltPhilosophers", "贤者之盐", _saltPhilosophersKey, Key.K);
+            AddAction("menu", "设置界面开关", _menuKey);
+            AddAction("stir", "自动搅拌", _stirKey);
+            AddAction("grind", "自动研磨", _grindKey);
+            AddAction("bellows", "自动鼓风加热", _bellowsKey);
+            AddAction("ladle", "自动加基底", _ladleKey);
+            AddAction("saltVoid", "虚空之盐", _saltVoidKey);
+            AddAction("saltMoon", "月光之盐", _saltMoonKey);
+            AddAction("saltSun", "太阳之盐", _saltSunKey);
+            AddAction("saltLife", "生命之盐", _saltLifeKey);
+            AddAction("saltPhilosophers", "贤者之盐", _saltPhilosophersKey);
 
             _stirAmplitude = Config.Bind("Stir", "Amplitude", 0.85f, "搅拌时左右摆动幅度（世界单位，游戏默认上限 1.1）");
             _stirFrequency = Config.Bind("Stir", "Frequency", 1.5f, "搅拌往返频率（次/秒）");
@@ -239,9 +239,9 @@ namespace PotionCraftKeyAssist
                 ", SaltVoid=" + _saltVoidKey.Value + ", SaltMoon=" + _saltMoonKey.Value + ", SaltSun=" + _saltSunKey.Value + ", SaltLife=" + _saltLifeKey.Value + ", SaltPhilosophers=" + _saltPhilosophersKey.Value + ", Menu=" + _menuKey.Value);
         }
 
-        private void AddAction(string id, string label, ConfigEntry<Key> entry, Key defaultKey)
+        private void AddAction(string id, string label, ConfigEntry<Key> entry)
         {
-            _actions.Add(new KeyAction { Id = id, Label = label, Entry = entry, DefaultKey = defaultKey });
+            _actions.Add(new KeyAction { Id = id, Label = label, Entry = entry, DefaultKey = (Key)entry.DefaultValue });
         }
 
         private void OnDestroy()
