@@ -21,15 +21,15 @@
 
 | 功能 | 默认按键 | 按住时行为 |
 | --- | --- | --- |
-| 搅拌 | `F6` | 勺子自动左右来回摆动，松开即停并放开勺子 |
-| 研磨 | `F10` | 研杵自动在研钵中绕圈，按住后由慢到快，叶片与粉末合计约 2~3 秒磨满，松开即停并放开研杵 |
-| 鼓风加热 | `F11` | 鼓风机持续上下完整按压（来回鼓风），松开即停并放开鼓风机 |
-| 加基底 | `F3` | 瓢自动抬到最高并保持满速倾倒（水/酒/油），松开即停并放开瓢 |
-| 抓取虚空之盐 | `Z` | 从背包拿出虚空之盐并保持抓住，移动鼠标到坩埚上方控制添加速率 |
-| 抓取月光之盐 | `X` | 同上（月光之盐） |
-| 抓取太阳之盐 | `V` | 同上（太阳之盐） |
-| 抓取生命之盐 | `J` | 同上（生命之盐） |
-| 抓取贤者之盐 | `K` | 同上（贤者之盐） |
+| 搅拌 | `Q` | 勺子自动左右来回摆动，松开即停并放开勺子 |
+| 研磨 | `E` | 研杵自动在研钵中绕圈，按住后由慢到快，叶片与粉末合计约 2~3 秒磨满，松开即停并放开研杵 |
+| 鼓风加热 | `X` | 鼓风机持续上下完整按压（来回鼓风），松开即停并放开鼓风机 |
+| 加基底 | `Z` | 瓢自动抬到最高并保持满速倾倒（水/酒/油），松开即停并放开瓢 |
+| 抓取虚空之盐 | `1` | 从背包拿出虚空之盐并保持抓住，移动鼠标到坩埚上方控制添加速率 |
+| 抓取月光之盐 | `2` | 同上（月光之盐） |
+| 抓取太阳之盐 | `3` | 同上（太阳之盐） |
+| 抓取生命之盐 | `4` | 同上（生命之盐） |
+| 抓取贤者之盐 | `5` | 同上（贤者之盐） |
 | 打开/关闭按键设置界面 | `Home` | 在正常游戏画面（未打开游戏菜单）按下，打开后游戏自身按键输入暂停 |
 
 > 以上按键都是「按住执行，松开停止」。
@@ -41,7 +41,7 @@
 - **冲突保护**：界面会读取游戏自身的按键绑定（`Commands`）以及 `BepInEx\config` 下其它 Mod 的 `*Key*` / `*Hot*` 配置；选到被占用的键会红字提示并拒绝绑定，也与本 Mod 自己的其它功能查重。打开设置面板期间，游戏自身的按键命令处理被暂停，避免改键时误触发游戏操作。
 - **已放行的按键**：数字 `1`~`9` 和 `Q` 虽然出现在游戏命令/TweakWizard 配置里，但允许绑定。说明：游戏中 `1`~`9` 仅用于对话选项选择（`Choose answer 1~9`），`Shift+1~9` 才是调试时间倍速；`Q` 是 Ukersn's TweakWizard 的“药水边缘吸附”键（`PotionEdgeSnappingKey`）。绑定这些键后，对应场景（对话/边缘吸附）下可能同时触发。
 - **手动改配置**：也可编辑 `BepInEx\config\local.potioncraft.keyassist.cfg`，把 `MenuKey` / `StirKey` / `GrindKey` / `BellowsKey` / `LadleKey` / `SaltVoidKey` / `SaltMoonKey` / `SaltSunKey` / `SaltLifeKey` / `SaltPhilosophersKey` 改成输入系统里的按键名（如 `F3`、`F6`、`F10`、`F11`、`J`、`K`、`O`、`LeftCtrl` 等），重启游戏生效。
-- 游戏默认占用 `F2`（编辑器暂停）、`F4`（控制台）、`F5`（快速保存）、`F7/F8/F9`（快速读档）、`F12`（截图）、`R/L/T/C/M/U/B/G/H`、`W/A/S/D`、数字键、小键盘 1-9、`Space`、`Esc`、`Enter` 等；其它 Mod 还占用了 `F1/F2`（AutoGarden）、`Q`（TweakWizard）、`Space`（SortBookmark）。默认键 `Home`、`F3`、`F6`、`F10`、`F11`、`Z/X/V/J/K` 均不与游戏冲突。
+- 游戏默认占用 `F2`（编辑器暂停）、`F4`（控制台）、`F5`（快速保存）、`F7/F8/F9`（快速读档）、`F12`（截图）、`R/L/T/C/M/U/B/G/H`、`W/A/S/D`、数字键、小键盘 1-9、`Space`、`Esc`、`Enter` 等；其它 Mod 还占用了 `F1/F2`（AutoGarden）、`Q`（TweakWizard）、`Space`（SortBookmark）。默认键为 `Q`、`E`、`X`、`Z`、`1`~`5`、`Home`，其中 `Q` 与数字 `1`~`5` 属于上面说明的已放行按键。
 
 ## 使用前提与注意事项
 
@@ -60,15 +60,15 @@
 ```ini
 [Hotkeys]
 MenuKey = Home
-StirKey = F6
-GrindKey = F10
-BellowsKey = F11
-LadleKey = F3
-SaltVoidKey = Z
-SaltMoonKey = X
-SaltSunKey = V
-SaltLifeKey = J
-SaltPhilosophersKey = K
+StirKey = Q
+GrindKey = E
+BellowsKey = X
+LadleKey = Z
+SaltVoidKey = Digit1
+SaltMoonKey = Digit2
+SaltSunKey = Digit3
+SaltLifeKey = Digit4
+SaltPhilosophersKey = Digit5
 
 [Stir]
 Amplitude = 0.85      ; 左右摆动幅度（世界单位，上限受勺子 maxSpoonXMovementDistance=1.1 限制）
@@ -117,6 +117,7 @@ dotnet build .\PotionCraft_KeyAssist.csproj -c Release -p:PotionCraftDir="C:\Pro
 
 ## 版本
 
+- `1.0.1`：默认按键改为作者常用键位（搅拌 `Q`、研磨 `E`、鼓风 `X`、加基底 `Z`、五种盐 `1`~`5`，改键界面 `Home`）。
 - `1.0.0`：首个公开版本。
 
 ## 特别感谢

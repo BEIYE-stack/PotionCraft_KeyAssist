@@ -32,7 +32,7 @@ namespace PotionCraftKeyAssist
     {
         public const string Guid = "local.potioncraft.keyassist";
         public const string PluginName = "Potion Craft Key Assist";
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
 
         public static Plugin Instance { get; private set; }
 
@@ -168,15 +168,15 @@ namespace PotionCraftKeyAssist
             Instance = this;
             KeepAlive();
 
-            _stirKey = Config.Bind("Hotkeys", "StirKey", Key.F6, "按住：自动来回搅拌（勺子）");
-            _grindKey = Config.Bind("Hotkeys", "GrindKey", Key.F10, "按住：自动研磨（研杵）");
-            _bellowsKey = Config.Bind("Hotkeys", "BellowsKey", Key.F11, "按住：自动鼓风加热（鼓风机）");
-            _ladleKey = Config.Bind("Hotkeys", "LadleKey", Key.F3, "按住：自动舀出基底（水/酒/油）并满速添加");
-            _saltVoidKey = Config.Bind("Hotkeys", "SaltVoidKey", Key.Z, "按住：抓住虚空之盐，移动鼠标控制添加速率");
-            _saltMoonKey = Config.Bind("Hotkeys", "SaltMoonKey", Key.X, "按住：抓住月光之盐，移动鼠标控制添加速率");
-            _saltSunKey = Config.Bind("Hotkeys", "SaltSunKey", Key.V, "按住：抓住太阳之盐，移动鼠标控制添加速率");
-            _saltLifeKey = Config.Bind("Hotkeys", "SaltLifeKey", Key.J, "按住：抓住生命之盐，移动鼠标控制添加速率");
-            _saltPhilosophersKey = Config.Bind("Hotkeys", "SaltPhilosophersKey", Key.K, "按住：抓住贤者之盐，移动鼠标控制添加速率");
+            _stirKey = Config.Bind("Hotkeys", "StirKey", Key.Q, "按住：自动来回搅拌（勺子）");
+            _grindKey = Config.Bind("Hotkeys", "GrindKey", Key.E, "按住：自动研磨（研杵）");
+            _bellowsKey = Config.Bind("Hotkeys", "BellowsKey", Key.X, "按住：自动鼓风加热（鼓风机）");
+            _ladleKey = Config.Bind("Hotkeys", "LadleKey", Key.Z, "按住：自动舀出基底（水/酒/油）并满速添加");
+            _saltVoidKey = Config.Bind("Hotkeys", "SaltVoidKey", Key.Digit1, "按住：抓住虚空之盐，移动鼠标控制添加速率");
+            _saltMoonKey = Config.Bind("Hotkeys", "SaltMoonKey", Key.Digit2, "按住：抓住月光之盐，移动鼠标控制添加速率");
+            _saltSunKey = Config.Bind("Hotkeys", "SaltSunKey", Key.Digit3, "按住：抓住太阳之盐，移动鼠标控制添加速率");
+            _saltLifeKey = Config.Bind("Hotkeys", "SaltLifeKey", Key.Digit4, "按住：抓住生命之盐，移动鼠标控制添加速率");
+            _saltPhilosophersKey = Config.Bind("Hotkeys", "SaltPhilosophersKey", Key.Digit5, "按住：抓住贤者之盐，移动鼠标控制添加速率");
             _menuKey = Config.Bind("Hotkeys", "MenuKey", Key.Home, "打开/关闭本 mod 的按键设置界面");
 
             AddAction("menu", "设置界面开关", _menuKey, Key.Home);
