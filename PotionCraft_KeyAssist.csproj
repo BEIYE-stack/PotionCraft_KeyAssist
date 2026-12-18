@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>PotionCraft_KeyAssist</AssemblyName>
+    <RootNamespace>PotionCraftKeyAssist</RootNamespace>
+    <Version>1.0.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\</OutputPath>
+    <PotionCraftDir Condition="'$(PotionCraftDir)' == ''">$(POTIONCRAFT_DIR)</PotionCraftDir>
+  </PropertyGroup>
+
+  <Target Name="ValidatePotionCraftDir" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(PotionCraftDir)' == '' Or !Exists('$(PotionCraftDir)\BepInEx\core\BepInEx.dll')"
+           Text="未找到游戏目录：请通过 -p:PotionCraftDir=&quot;你的Potion Craft安装目录&quot; 或环境变量 POTIONCRAFT_DIR 指定（需包含 BepInEx\core\BepInEx.dll）。" />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(PotionCraftDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(PotionCraftDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PotionCraft.Scripts">
+      <HintPath>$(PotionCraftDir)\Potion Craft_Data\Managed\PotionCraft.Scripts.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PotionCraft.Settings">
+      <HintPath>$(PotionCraftDir)\Potion Craft_Data\Managed\PotionCraft.Settings.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PotionCraft.Core">
+      <HintPath>$(PotionCraftDir)\Potion Craft_Data\Managed\PotionCraft.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PotionCraft.InputSystem">
+      <HintPath>$(PotionCraftDir)\Potion Craft_Data\Managed\PotionCraft.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(PotionCraftDir)\Potion Craft_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(PotionCraftDir)\Potion Craft_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(PotionCraftDir)\Potion Craft_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(PotionCraftDir)\Potion Craft_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(PotionCraftDir)\Potion Craft_Data\Managed\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
