@@ -32,7 +32,7 @@ namespace PotionCraftKeyAssist
     {
         public const string Guid = "local.potioncraft.keyassist";
         public const string PluginName = "Potion Craft Key Assist";
-        public const string Version = "1.0.2";
+        public const string Version = "1.0.3";
 
         public static Plugin Instance { get; private set; }
 
@@ -108,6 +108,7 @@ namespace PotionCraftKeyAssist
         private float _ladleX;
         private float _ladleGrabOffset;
         private float _ladleTargetEffY;
+        private bool _ladleFullPourLogged;
 
         // Salt state (no synthetic cursor: the real mouse drives the rate while the key holds the salt)
         private ConfigEntry<Key> _saltKey;
@@ -195,12 +196,12 @@ namespace PotionCraftKeyAssist
 
             _grindRadiusX = Config.Bind("Grind", "RadiusX", 0.30f, "研磨绕圈水平半径（世界单位）");
             _grindRadiusY = Config.Bind("Grind", "RadiusY", 0.20f, "研磨绕圈垂直半径（世界单位）");
-            _grindStartFrequency = Config.Bind("Grind", "StartFrequency", 1.0f, "刚按住时的研磨绕圈频率（圈/秒）");
-            _grindMaxFrequency = Config.Bind("Grind", "MaxFrequency", 5.5f, "速度升满后的研磨绕圈频率（圈/秒）");
-            _grindRampSeconds = Config.Bind("Grind", "RampSeconds", 0.8f, "从慢速加速到满速所需时间（秒）");
-            _grindLeafStartInterval = Config.Bind("Grind", "LeafStartInterval", 0.25f, "刚开始时每次研磨叶片阶段的间隔（秒）");
-            _grindLeafMinInterval = Config.Bind("Grind", "LeafMinInterval", 0.07f, "加速后每次研磨叶片阶段的最小间隔（秒）");
-            _grindPileDuration = Config.Bind("Grind", "PileDuration", 1.6f, "叶片磨完后把粉末磨满所需时间（秒）");
+            _grindStartFrequency = Config.Bind("Grind", "StartFrequency", 1.5f, "刚按住时的研磨绕圈频率（圈/秒）");
+            _grindMaxFrequency = Config.Bind("Grind", "MaxFrequency", 7.0f, "速度升满后的研磨绕圈频率（圈/秒）");
+            _grindRampSeconds = Config.Bind("Grind", "RampSeconds", 0.5f, "从慢速加速到满速所需时间（秒）");
+            _grindLeafStartInterval = Config.Bind("Grind", "LeafStartInterval", 0.12f, "刚开始时每次研磨叶片阶段的间隔（秒）");
+            _grindLeafMinInterval = Config.Bind("Grind", "LeafMinInterval", 0.04f, "加速后每次研磨叶片阶段的最小间隔（秒）");
+            _grindPileDuration = Config.Bind("Grind", "PileDuration", 1.5f, "叶片磨完后把粉末磨满所需时间（秒）");
 
             _bellowsFrequency = Config.Bind("Bellows", "Frequency", 1.5f, "鼓风按压往返频率（次/秒）");
             _logGeometry = Config.Bind("Debug", "LogGeometry", true, "启动加热/搅拌/研磨时输出几何参数日志");
@@ -213,6 +214,19 @@ namespace PotionCraftKeyAssist
                 return;
             }
             _harmony.Patch(original, prefix: new HarmonyMethod(typeof(Plugin), nameof(UpdateCursorPositionPrefix)));
+
+            // While the ladle is being held by the automation, force the stream to full thickness so
+            // the base liquid is always added at the maximum pouring speed.
+            var pouringUpdate = AccessTools.Method(typeof(WaterStream), "UpdatePouringValue");
+            if (pouringUpdate != null)
+            {
+                _harmony.Patch(pouringUpdate, postfix: new HarmonyMethod(typeof(Plugin), nameof(ForceLadlePouringPostfix)));
+                Logger.LogInfo("Ladle full-pour patch applied.");
+            }
+            else
+            {
+                Logger.LogWarning("找不到 WaterStream.UpdatePouringValue，满速加基底将退化为普通倾倒。");
+            }
 
             // While the automation owns the cursor, ignore real left-button presses/releases so they
             // cannot steal or release the item we are controlling.
@@ -270,6 +284,33 @@ namespace PotionCraftKeyAssist
                 return false;
             }
             return true;
+        }
+
+        private static void ForceLadlePouringPostfix(WaterStream __instance)
+        {
+            var p = Instance;
+            if (p == null || p._mode != ActiveMode.Ladle || p._target == null)
+            {
+                return;
+            }
+            var ladle = Managers.Ingredient != null ? Managers.Ingredient.ladle : null;
+            if (ladle == null || ladle.waterStream != __instance)
+            {
+                return;
+            }
+            if (!__instance.isPouring || GetField<object>(__instance, "currentAnimator") == null)
+            {
+                return;
+            }
+            if (__instance.Pouring < 0.999f)
+            {
+                if (!p._ladleFullPourLogged)
+                {
+                    p._ladleFullPourLogged = true;
+                    p.Logger.LogInfo($"Ladle full pour forced (natural pouring={__instance.Pouring:F2}).");
+                }
+                __instance.Pouring = 1f;
+            }
         }
 
         private static bool BlockPrimaryWhileAutomating()
@@ -815,6 +856,7 @@ namespace PotionCraftKeyAssist
             _ladleX = grabPos.x;
             _ladleGrabOffset = grabOffset;
             _ladleTargetEffY = targetEffY;
+            _ladleFullPourLogged = false;
 
             _mode = ActiveMode.Ladle;
             _target = ladle;
